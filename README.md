@@ -3,24 +3,25 @@
 AI와 일하는 감각을 동네 목욕탕의 방 여덟 칸으로 펼친 3D 웹 전시입니다.
 탈의실에서 시작해 열탕, 건식, 습식, 세신실, 온냉탕, 수면실을 지나 평상까지 걸어갑니다.
 
-A small walkable 3D web exhibition: thoughts on working with AI, laid out as the eight rooms of a Korean neighborhood bathhouse.
+A small walkable 3D web exhibition: thoughts on working with AI, laid out as the eight rooms of a Korean neighborhood bathhouse. Runs in any browser, no install.
 
-- 바로 둘러보기 (Live): https://thinking-sauna.netlify.app
+**▶ 바로 걸어 보기 (Live): https://thinking-sauna.netlify.app**
+
+![생각하는 목욕탕 전체 보기](img/screenshot.jpg)
+
+## 내 것으로 가져가기 (Make your own)
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/labmingyeong-gif/thinking-sauna)
+
+1. 위 버튼을 누르면 이 저장소가 내 GitHub로 복사되고, 내 Netlify 주소로 바로 올라갑니다. 방문 수 서버까지 같이 올라갑니다.
+2. 고치고 싶은 곳은 [ARCHITECTURE.md](ARCHITECTURE.md)에 정리해 두었습니다. 방 추가, 캐릭터 바꾸기, 여러 사람이 동시에 들어오는 공간으로 키우는 길까지 적혀 있습니다.
+3. AI 코딩 에이전트에게 맡길 때는 "ARCHITECTURE.md를 먼저 읽고 시작해"라고 말하면 됩니다.
 
 ## 걷는 법 (How to walk)
 
 - 걷기: 방향키, WASD, 또는 바닥 누르기
-- 앉기: 스페이스 / 시점 바꾸기: V
+- 앉기: 스페이스 / 전체 보기: V
 - 방마다 벽의 문장, 옆자리 손님의 말, 그 방에서 들을 곡이 나옵니다.
-
-## 파일 구성 (Files)
-
-```
-index.html                    전시 전체 (three.js, 한 파일)
-img/                          방 그림, 삼나무 판재 텍스처, 공유 미리보기 이미지
-netlify/functions/sauna.mjs   방별 하루 방문 수를 세는 작은 함수 (이름·IP 저장 안 함)
-package.json                  위 함수가 쓰는 @netlify/blobs
-```
 
 ## 내 컴퓨터에서 열기 (Run locally)
 
@@ -30,8 +31,18 @@ python3 -m http.server 8000
 # 브라우저에서 http://localhost:8000 열기
 ```
 
-로컬에서는 방문 수 기능(`/api/sauna`)이 없어도 전시는 그대로 걸을 수 있습니다.
-방문 수까지 쓰려면 Netlify에 이 폴더를 그대로 올리거나 `netlify dev`로 실행하세요.
+빌드 과정은 없습니다. 로컬에서는 방문 수 기능(`/api/sauna`)이 없어도 전시는 그대로 걸을 수 있습니다.
+방문 수까지 쓰려면 Netlify에 올리거나 `netlify dev`로 실행하세요.
+
+## 파일 구성 (Files)
+
+```
+index.html                    전시 전체 (three.js, 한 파일)
+ARCHITECTURE.md               코드 지도: 어디를 고치면 무엇이 바뀌는지
+img/                          방 그림, 삼나무 판재 텍스처, 미리보기 이미지
+netlify/functions/sauna.mjs   방별 하루 방문 수를 세는 작은 함수 (이름·IP 저장 안 함)
+netlify.toml, package.json    Netlify 배포 설정
+```
 
 ## 출처 (Credits)
 
